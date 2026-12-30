@@ -17,4 +17,4 @@ Abre http://localhost:8000.
 En `index.html`, cambia los dos sitios para que coincidan:
 
 1. **La calculadora:** `GAMBA` y `LANGOSTINO`, en €/kg y con punto decimal (`11.13`).
-2. **El texto del pie:** busca `A 200 g por cabeza` y cambia el precio (con coma, `11,13`), el enlace a la fuente, el mercado y la fecha.
+2. **El texto del pie:** busca `A 200 g por cabeza` y cambia el precio (con coma, `11,13`), el enlace a la fuente y la fecha.
