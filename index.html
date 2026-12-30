@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>¿Me llega para gambas?</title>
+<meta name="claude:search" content="Web de broma navideña que responde a una sola pregunta: si te llega el dinero para gambas. Un botón da otra respuesta, que cambia según la fecha. Incluye una calculadora de gamba roja por comensales y un botón de WhatsApp. Cartel a pantalla completa con una gamba gigante con gorro de Papá Noel, al estilo de shouldideploy.today.">
+<meta name="description" content="Una pregunta. Una respuesta. Probablemente, no.">
+<meta property="og:title" content="¿Me llega para gambas?">
+<meta property="og:description" content="Una pregunta. Una respuesta. Probablemente, no.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rubik:wght@400;600&display=swap">
+<style>
+/* Un color de cartel por época del año; el texto siempre contrasta con él */
+:root{--bg:#ffb199;--ink:#3d0712;--btn:#3d0712;--on:#fff;--pata:#c22a1c}
+[data-mood=panico]{--bg:#b80d26;--ink:#fff;--btn:#fff;--on:#8c0a1d;--pata:#ff9a80}
+[data-mood=resaca]{--bg:#ffe08a;--ink:#3d0712}
+[data-mood=verano]{--bg:#7fd6e0;--ink:#06303a;--btn:#06303a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+#app{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr auto;gap:16px;padding:clamp(20px,4vw,52px)}
+h1,#res{text-align:center}
+h1{margin:0;font:600 clamp(34px,min(5vw,7vh),72px)/1.05 Rubik,system-ui,sans-serif;letter-spacing:-.02em;text-wrap:balance}
+#res{align-self:center;grid-area:3/1}
+#v{margin:0;font:clamp(36px,min(5.8vw,9vh),88px)/1.02 "Bowlby One",Impact,sans-serif;text-wrap:balance}
+#s{margin:18px auto 26px;font-size:clamp(17px,1.9vw,22px);max-width:32em}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+button,.wa{font:600 17px/1 Rubik,system-ui,sans-serif;min-height:48px;padding:0 22px;border-radius:99px;border:2px solid var(--btn);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+button{background:var(--btn);color:var(--on)}
+.wa{color:var(--ink);gap:10px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#gamba{grid-area:2/1;align-self:center;justify-self:center;width:100%;max-height:max(120px,calc(74vh - 393px));overflow:visible}
+footer{display:grid;gap:8px}
+#calc{margin:0;font-size:clamp(17px,1.9vw,21px)}
+#n{font:600 20px Rubik,system-ui,sans-serif;width:76px;height:46px;text-align:center;border:2px solid var(--ink);border-radius:10px;background:#fff;color:#3d0712;margin:0 6px}
+#n:focus{outline:2px solid var(--ink);outline-offset:0}
+small{font-size:13px}small a{color:inherit}
+#enlaces{text-align:center;margin-top:16px}
+@media(max-width:640px){
+  h1{font-size:clamp(32px,10.5vw,60px)}
+  #v{font-size:clamp(30px,10vw,60px)}
+  #gamba{max-height:17.5vh}
+}
+@media(prefers-reduced-motion:no-preference){
+  .salta{animation:salta .35s ease-out}
+  @keyframes salta{40%{transform:translateY(-18px) rotate(-7deg)}}
+}
+</style>
+</head>
+<body>
+<main id="app">
+  <h1>¿Me llega para gambas?</h1>
+  <svg id="gamba" viewBox="-215 -245 430 450" role="img" aria-label="Una gamba roja con gorro de Papá Noel"></svg>
+  <div id="res">
+    <div aria-live="polite"><p id="v">NO.</p><p id="s"></p></div>
+    <div class="row">
+      <button id="otra" data-goatcounter-click="otra-vez" data-goatcounter-title="Pregunta otra vez" data-goatcounter-no-session="1" type="button">Pregunta otra vez</button>
+      <a class="wa" id="wa" data-goatcounter-click="compartir" data-goatcounter-title="Compartir" data-goatcounter-no-session="1" target="_blank" rel="noopener" href="https://wa.me/" aria-label="¡Compártelo! por WhatsApp">¡Compártelo! <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+    </div>
+  </div>
+  <footer>
+    <p id="calc"><label for="n">Somos</label><input id="n" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" value="6"><span id="out" aria-live="polite"></span></p>
+    <small>A 200 g por cabeza. Gamba roja a <a href="https://www.que.es/2026/12/05/cesta-compra-navidena-gamba-roja/" target="_blank" rel="noopener">110 €/kg</a> en el Mercado Central de València y langostino cocido a <a href="https://www.que.es/2026/12/22/cordero-a-2403-euros-el-kilo-y-langostinos-a-1113-lo-que-pagaras-por-el-menu-de-nochebuena/3/" target="_blank" rel="noopener">11,13 €/kg</a>, diciembre de 2026.</small>
+    <small id="enlaces"><a href="https://github.com/aleixcastellvi/mellegaparagambas" target="_blank" rel="noopener">GitHub</a> · <a href="https://marribapergambes.cat" lang="ca" hreflang="ca">Català</a></small>
+  </footer>
+</main>
+<script>
+{
+// ── Lo que se toca ─────────────────────────────────────────
+const SITE = 'https://mellegaparagambas.com';   // se añade al mensaje de WhatsApp
+const GAMBA = 110, LANGOSTINO = 11.13, RACION = 0.2;   // €/kg, €/kg, kg por persona
+
+// [respuesta, coletilla]
+const FRASES = {
+  navidad: [
+    ['NO.', 'Pero gracias por preguntar.'],
+    ['Langostino y gracias.', 'Con mayonesa casi ni se nota.'],
+    ['Una. Para compartir.', 'El que chupe la cabeza, friega.'],
+    ['Sí, pero congelada de septiembre.', 'Enhorabuena por la planificación.'],
+    ['Pregunta a tu cuñado.', 'Él conoce a uno en la lonja.'],
+    ['Surimi.', 'Tiene forma, tiene color, tiene dignidad.'],
+    ['Solo mirarlas.', 'En la pescadería todavía no cobran por eso.'],
+    ['Depende. ¿Usas los dos riñones?', 'Es por hacernos una idea.'],
+    ['Pan de gambas.', 'Técnicamente cuenta.'],
+    ['Sí. Si no viene nadie.', 'Di que estás malo.']
+  ],
+  panico: [
+    ['¿HOY? JAJAJA. NO.', 'Haber venido en agosto.'],
+    ['Coge número.', 'Van por el 14. Tienes el 212.'],
+    ['Quedan dos. Y te miran.', 'Una ya está apalabrada.'],
+    ['Croquetas.', 'Nadie se ha ido enfadado de una cena con croquetas.'],
+    ['Di que eres alérgico.', 'Todavía estás a tiempo.'],
+    ['Doce uvas y a dormir.', 'La uva es la gamba de la fruta.']
+  ],
+  resaca: [
+    ['Ahora sí. Ahora que ya no quieres.', 'Así funciona el mercado.'],
+    ['Lentejas.', 'Hasta nuevo aviso.'],
+    ['No. Mira el banco.', 'Bueno, mejor no lo mires.'],
+    ['Caldo con las cabezas.', 'Aquí se aprovecha todo.']
+  ],
+  verano: [
+    ['Compra ya y congela, insensato.', 'Tu yo de diciembre llorará de emoción.'],
+    ['Hoy quizá. En Navidad, no.', 'Avisado quedas.'],
+    ['Sí, en el chiringuito.', 'Pero no preguntes el precio hasta el café.'],
+    ['Empieza a ahorrar.', 'Ya huele a turrón.']
+  ]
+};
+
+const epoca = d => {
+  const m = d.getMonth() + 1, x = d.getDate();
+  if (m === 12) return x === 24 || x === 31 ? 'panico' : 'navidad';
+  if (m === 1) return x === 5 ? 'panico' : x < 7 ? 'navidad' : 'resaca';
+  return m < 4 ? 'resaca' : 'verano';
+};
+
+// ── Respuestas ─────────────────────────────────────────────
+const $ = i => document.getElementById(i);
+let actual = null;
+const personas = () => Math.min(99, Math.max(1, Math.round(+$('n').value) || 1));
+
+function comparte() {
+  const t = `¿Me llega para gambas?\n${actual[0]} ${actual[1]}${SITE ? '\n' + SITE : ''}`;
+  $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(t);
+}
+function pregunta() {
+  const e = epoca(new Date());
+  document.documentElement.dataset.mood = e;
+  const resto = FRASES[e].filter(f => f !== actual);
+  actual = resto[Math.floor(Math.random() * resto.length)];
+  $('v').textContent = actual[0];
+  $('s').textContent = actual[1];
+  comparte();
+  const g = $('gamba');
+  g.classList.remove('salta'); g.getBoundingClientRect(); g.classList.add('salta');
+}
+function calcula() {
+  if (!+$('n').value) { $('out').textContent = 'personas. ¿Cuántos sois?'; return; }
+  const n = personas(), total = n * RACION * GAMBA;
+  const cunados = Math.floor(total / (RACION * LANGOSTINO));
+  $('out').textContent = `${n === 1 ? 'persona' : 'personas'}: ${Math.round(total).toLocaleString('es-ES')} € en gamba roja. Con eso comen langostino ${cunados} cuñados.`;
+}
+
+$('otra').addEventListener('click', pregunta);
+$('n').addEventListener('focus', () => $('n').select());
+$('n').addEventListener('input', () => { $('n').value = $('n').value.replace(/\D/g, ''); calcula(); });
+$('n').addEventListener('change', () => { $('n').value = personas(); calcula(); });
+
+// ── La gamba: un arco que se estrecha de la cabeza a la cola ─
+const P = (a, r) => { const t = a * Math.PI / 180; return [r * Math.cos(t), r * Math.sin(t)].map(v => v.toFixed(1)).join(' '); };
+const R = 112, ancho = k => 56 - 30 * k, N = 6, A0 = -62, A1 = 150;
+let s = '';
+for (let i = 0; i < N; i++) {                       // patitas, por dentro del arco
+  const a = A0 + (A1 - A0) * (i + .5) / N, r = R - ancho((i + .5) / N) + 8;
+  s += `<path d="M${P(a, r)}Q${P(a + 10, r - 22)} ${P(a + 26, r - 30)}" stroke="var(--pata)" stroke-width="8"/>`;
+}
+s += `<path d="M${P(A1 - 4, R)}L${P(A1 + 30, R + 48)}Q${P(A1 + 38, R + 20)} ${P(A1 + 34, R + 4)}Q${P(A1 + 40, R - 22)} ${P(A1 + 30, R - 50)}Z" fill="var(--pata)"/>`;
+for (let i = N - 1; i >= 0; i--) {                  // anillos, de la cola a la cabeza
+  const k0 = i / N, k1 = (i + 1) / N, a0 = A0 + (A1 - A0) * k0, a1 = A0 + (A1 - A0) * k1 + 5, am = (a0 + a1) / 2;
+  const w0 = ancho(k0), w1 = ancho(k1);
+  s += `<path d="M${P(a0, R - w0)}L${P(a0, R + w0)}Q${P(am, R + w0 + 14)} ${P(a1, R + w1)}L${P(a1, R - w1)}Q${P(am, R - w1 - 4)} ${P(a0, R - w0)}Z" fill="${i % 2 ? '#e8432e' : '#f25a3c'}"/>`;
+  s += `<path d="M${P(a0 + 5, R + w0 - 8)}Q${P(am, R + w0 + 2)} ${P(a1 - 7, R + w1 - 8)}" stroke="#ffa58a" stroke-width="7"/>`;
+}
+s += `<path d="M-60 -92Q-140 -70 -196 20M-60 -86Q-120 -40 -150 70" stroke="var(--pata)" stroke-width="5"/>
+<path d="M-20 -58Q-44 -30 -36 0M6 -52Q-14 -24 -4 4" stroke="var(--pata)" stroke-width="8"/>
+<path d="M80 -150Q20 -190 -40 -150L-128 -118L-62 -104Q-50 -64 0 -50Q30 -44 32 -50Z" fill="#e8432e"/>
+<path d="M56 -152Q14 -172 -30 -146" stroke="#ffa58a" stroke-width="8"/>
+<circle cx="-34" cy="-116" r="15" fill="#fff"/><circle cx="-38" cy="-114" r="8" fill="#2a0509"/>
+<path d="M-34 -160Q-6 -236 78 -226Q116 -216 122 -174Q96 -190 74 -184L62 -158Z" fill="#8c0a1d"/>
+<path d="M-38 -156Q10 -186 66 -156" stroke="#fff" stroke-width="24"/><circle cx="124" cy="-168" r="17" fill="#fff"/>`;
+$('gamba').innerHTML = `<g fill="none" stroke-linecap="round" stroke-linejoin="round">${s}</g>`;
+
+const arranca = d => { if (d?.n) $('n').value = d.n; pregunta(); calcula(); };
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => ({ n: $('n').value }));
+hot?.ready ? hot.ready(arranca) : arranca(hot?.data);
+}
+</script>
+<script data-goatcounter="https://mellegaparagambas.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
