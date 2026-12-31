@@ -68,48 +68,85 @@ small{font-size:13px}small a{color:inherit}
 const SITE = 'https://mellegaparagambas.com';   // se añade al mensaje de WhatsApp
 const GAMBA = 110, LANGOSTINO = 11.13, RACION = 0.2;   // €/kg, €/kg, kg por persona
 
-// [respuesta, coletilla]
-const FRASES = {
-  navidad: [
-    ['NO.', 'Pero gracias por preguntar.'],
-    ['Langostino y gracias.', 'Con mayonesa casi ni se nota.'],
-    ['Una. Para compartir.', 'El que chupe la cabeza, friega.'],
-    ['Sí, pero congelada de septiembre.', 'Enhorabuena por la planificación.'],
-    ['Pregunta a tu cuñado.', 'Él conoce a uno en la lonja.'],
-    ['Surimi.', 'Tiene forma, tiene color, tiene dignidad.'],
-    ['Solo mirarlas.', 'En la pescadería todavía no cobran por eso.'],
-    ['Depende. ¿Usas los dos riñones?', 'Es por hacernos una idea.'],
-    ['Pan de gambas.', 'Técnicamente cuenta.'],
-    ['Sí. Si no viene nadie.', 'Di que estás malo.']
-  ],
-  panico: [
-    ['¿HOY? JAJAJA. NO.', 'Haber venido en agosto.'],
-    ['Coge número.', 'Van por el 14. Tienes el 212.'],
-    ['Quedan dos. Y te miran.', 'Una ya está apalabrada.'],
-    ['Croquetas.', 'Nadie se ha ido enfadado de una cena con croquetas.'],
-    ['Di que eres alérgico.', 'Todavía estás a tiempo.'],
-    ['Doce uvas y a dormir.', 'La uva es la gamba de la fruta.']
-  ],
-  resaca: [
-    ['Ahora sí. Ahora que ya no quieres.', 'Así funciona el mercado.'],
-    ['Lentejas.', 'Hasta nuevo aviso.'],
-    ['No. Mira el banco.', 'Bueno, mejor no lo mires.'],
-    ['Caldo con las cabezas.', 'Aquí se aprovecha todo.']
-  ],
-  verano: [
-    ['Compra ya y congela, insensato.', 'Tu yo de diciembre llorará de emoción.'],
-    ['Hoy quizá. En Navidad, no.', 'Avisado quedas.'],
-    ['Sí, en el chiringuito.', 'Pero no preguntes el precio hasta el café.'],
-    ['Empieza a ahorrar.', 'Ya huele a turrón.']
-  ]
-};
+// Frases de todo el año: [respuesta, coletilla]
+const SIEMPRE = [
+  ['NO.', 'Pero gracias por preguntar.'],
+  ['Langostino y gracias.', 'Con mayonesa casi ni se nota.'],
+  ['Una. Para compartir.', 'El que chupe la cabeza, friega.'],
+  ['Pregunta a tu cuñado.', 'Él conoce a uno en la lonja.'],
+  ['Surimi.', 'Tiene forma, tiene color, tiene dignidad.'],
+  ['Solo mirarlas.', 'En la pescadería todavía no cobran por eso.'],
+  ['Depende. ¿Usas los dos riñones?', 'Es por hacernos una idea.'],
+  ['Pan de gambas.', 'Técnicamente cuenta.'],
+  ['Sí. Si no viene nadie.', 'Di que estás malo.'],
+  ['Croquetas.', 'Nadie se ha ido enfadado de una cena con croquetas.']
+];
 
-const epoca = d => {
-  const m = d.getMonth() + 1, x = d.getDate();
-  if (m === 12) return x === 24 || x === 31 ? 'panico' : 'navidad';
-  if (m === 1) return x === 5 ? 'panico' : x < 7 ? 'navidad' : 'resaca';
-  return m < 4 ? 'resaca' : 'verano';
-};
+// Frases que se suman a las de siempre en su época. m = mes, d = día
+const TEMPORADA = [
+  { // Navidad: del 1 de diciembre al 4 de enero
+    cuando: (m, d) => m === 12 || (m === 1 && d < 5),
+    frases: [
+      ['Sí, pero congelada de septiembre.', 'Enhorabuena por la planificación.']
+    ]
+  },
+  { // Nochebuena y Nochevieja
+    cuando: (m, d) => m === 12 && (d === 24 || d === 31),
+    frases: [
+      ['¿HOY? JAJAJA. NO.', 'Haber venido en agosto.'],
+      ['Coge número.', 'Van por el 14. Tienes el 212.'],
+      ['Quedan dos. Y te miran.', 'Una ya está apalabrada.'],
+      ['Di que eres alérgico.', 'Todavía estás a tiempo.']
+    ]
+  },
+  { // Solo Nochevieja
+    cuando: (m, d) => m === 12 && d === 31,
+    frases: [
+      ['Doce uvas y a dormir.', 'La uva es la gamba de la fruta.']
+    ]
+  },
+  { // Reyes: 5 y 6 de enero
+    cuando: (m, d) => m === 1 && (d === 5 || d === 6),
+    frases: [
+      ['Carbón.', 'Del dulce, que el otro también ha subido.'],
+      ['Oro, incienso y gambas.', 'La mirra no la quería nadie.'],
+      ['Pídeselas a Baltasar.', 'Melchor ya ha dicho que no.'],
+      ['Te ha tocado el haba.', 'Pagas tú las gambas.'],
+      ['Roscón y gracias.', 'Relleno de nata, no de marisco.']
+    ]
+  },
+  { // Resaca: del 7 de enero a marzo
+    cuando: (m, d) => (m === 1 && d > 6) || m === 2 || m === 3,
+    frases: [
+      ['Ahora sí. Ahora que ya no quieres.', 'Así funciona el mercado.'],
+      ['Lentejas.', 'Hasta nuevo aviso.'],
+      ['No. Mira el banco.', 'Bueno, mejor no lo mires.'],
+      ['Caldo con las cabezas.', 'Aquí se aprovecha todo.']
+    ]
+  },
+  { // De abril a noviembre
+    cuando: (m, d) => m >= 4 && m <= 11,
+    frases: [
+      ['Compra ya y congela, insensato.', 'Tu yo de diciembre llorará de emoción.'],
+      ['Hoy quizá. En Navidad, no.', 'Avisado quedas.']
+    ]
+  },
+  { // Verano: de junio a septiembre
+    cuando: (m, d) => m >= 6 && m <= 9,
+    frases: [
+      ['Sí, en el chiringuito.', 'Pero no preguntes el precio hasta el café.']
+    ]
+  },
+  { // Otoño: de septiembre a noviembre
+    cuando: (m, d) => m >= 9 && m <= 11,
+    frases: [
+      ['Empieza a ahorrar.', 'Ya huele a turrón.']
+    ]
+  }
+];
+
+// ── Color de fondo: salmón de noviembre a Reyes, amarillo hasta marzo y azul el resto ─
+const fondo = (m, d) => m >= 11 || (m === 1 && d < 7) ? 'navidad' : m < 4 ? 'resaca' : 'verano';
 
 // ── Respuestas ─────────────────────────────────────────────
 const $ = i => document.getElementById(i);
@@ -121,9 +158,9 @@ function comparte() {
   $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(t);
 }
 function pregunta() {
-  const e = epoca(new Date());
-  document.documentElement.dataset.mood = e;
-  const resto = FRASES[e].filter(f => f !== actual);
+  const hoy = new Date(), m = hoy.getMonth() + 1, d = hoy.getDate();
+  document.documentElement.dataset.mood = fondo(m, d);
+  const resto = SIEMPRE.concat(...TEMPORADA.filter(t => t.cuando(m, d)).map(t => t.frases)).filter(f => f !== actual);
   actual = resto[Math.floor(Math.random() * resto.length)];
   $('v').textContent = actual[0];
   $('s').textContent = actual[1];
@@ -183,10 +220,8 @@ function dibuja(d) {
 }
 dibuja(new Date());
 
-const arranca = d => { if (d?.n) $('n').value = d.n; pregunta(); calcula(); };
-const hot = window.claude?.hot;
-hot?.snapshot?.(() => ({ n: $('n').value }));
-hot?.ready ? hot.ready(arranca) : arranca(hot?.data);
+pregunta();
+calcula();
 }
 </script>
 <script data-goatcounter="https://mellegaparagambas.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
