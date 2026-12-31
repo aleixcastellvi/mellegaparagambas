@@ -3,16 +3,14 @@
 <head>
 <meta charset="utf-8">
 <title>¿Me llega para gambas?</title>
-<meta name="claude:search" content="Web de broma navideña que responde a una sola pregunta: si te llega el dinero para gambas. Un botón da otra respuesta, que cambia según la fecha. Incluye una calculadora de gamba roja por comensales y un botón de WhatsApp. Cartel a pantalla completa con una gamba gigante con gorro de Papá Noel, al estilo de shouldideploy.today.">
 <meta name="description" content="Una pregunta. Una respuesta. Probablemente, no.">
 <meta property="og:title" content="¿Me llega para gambas?">
 <meta property="og:description" content="Una pregunta. Una respuesta. Probablemente, no.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rubik:wght@400;600&display=swap">
 <style>
-/* Un color de cartel por época del año; el texto siempre contrasta con él */
+/* Un color del background por época del año */
 :root{--bg:#ffb199;--ink:#3d0712;--btn:#3d0712;--on:#fff;--pata:#c22a1c}
-[data-mood=panico]{--bg:#b80d26;--ink:#fff;--btn:#fff;--on:#8c0a1d;--pata:#ff9a80}
 [data-mood=resaca]{--bg:#ffe08a;--ink:#3d0712}
 [data-mood=verano]{--bg:#7fd6e0;--ink:#06303a;--btn:#06303a}
 *{box-sizing:border-box;min-width:0}
@@ -50,7 +48,7 @@ small{font-size:13px}small a{color:inherit}
 <body>
 <main id="app">
   <h1>¿Me llega para gambas?</h1>
-  <svg id="gamba" viewBox="-215 -245 430 450" role="img" aria-label="Una gamba roja con gorro de Papá Noel"></svg>
+  <svg id="gamba" viewBox="-215 -245 430 450" role="img" aria-label="Una gamba roja"></svg>
   <div id="res">
     <div aria-live="polite"><p id="v">NO.</p><p id="s"></p></div>
     <div class="row">
@@ -164,10 +162,26 @@ s += `<path d="M-60 -92Q-140 -70 -196 20M-60 -86Q-120 -40 -150 70" stroke="var(-
 <path d="M-20 -58Q-44 -30 -36 0M6 -52Q-14 -24 -4 4" stroke="var(--pata)" stroke-width="8"/>
 <path d="M80 -150Q20 -190 -40 -150L-128 -118L-62 -104Q-50 -64 0 -50Q30 -44 32 -50Z" fill="#e8432e"/>
 <path d="M56 -152Q14 -172 -30 -146" stroke="#ffa58a" stroke-width="8"/>
-<circle cx="-34" cy="-116" r="15" fill="#fff"/><circle cx="-38" cy="-114" r="8" fill="#2a0509"/>
-<path d="M-34 -160Q-6 -236 78 -226Q116 -216 122 -174Q96 -190 74 -184L62 -158Z" fill="#8c0a1d"/>
+<circle cx="-34" cy="-116" r="15" fill="#fff"/><circle cx="-38" cy="-114" r="8" fill="#2a0509"/>`;
+
+// ── Qué gamba sale: Reyes el 5 y el 6 de enero, gorro de noviembre a enero ─
+const GORRO = `<path d="M-34 -160Q-6 -236 78 -226Q116 -216 122 -174Q96 -190 74 -184L62 -158Z" fill="#8c0a1d"/>
 <path d="M-38 -156Q10 -186 66 -156" stroke="#fff" stroke-width="24"/><circle cx="124" cy="-168" r="17" fill="#fff"/>`;
-$('gamba').innerHTML = `<g fill="none" stroke-linecap="round" stroke-linejoin="round">${s}</g>`;
+const REYES = [['#f5b800', '#c8102e', '#fff'], ['#1f8a5b', '#ffd23f', '#7a3b12'], ['#6a2c91', '#ffd23f', '']];   // corona y barba: Melchor, Gaspar y Baltasar
+const rey = ([corona, joya, barba]) => (barba && `<path d="M-60 -101Q-74 -46 -40 -22Q-6 -30 6 -52Q-34 -64 -60 -101Z" fill="${barba}"/>`)
+  + `<path d="M-38 -158L-52 -222L-16 -196L10 -240L36 -198L74 -226L66 -158Q12 -186 -38 -158Z" fill="${corona}" stroke="${corona}" stroke-width="6"/>`
+  + [[-52, -224], [10, -242], [74, -228]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="10" fill="${joya}"/>`).join('')
+  + `<path d="M-34 -166Q12 -192 62 -166" stroke="${joya}" stroke-width="8"/>`;
+
+function dibuja(d) {
+  const m = d.getMonth() + 1, x = d.getDate(), g = $('gamba');
+  const reyes = m === 1 && (x === 5 || x === 6), gorro = m >= 11 || m === 1;
+  g.setAttribute('viewBox', reyes ? '-215 -260 1090 465' : '-215 -245 430 450');
+  g.setAttribute('aria-label', reyes ? 'Tres gambas vestidas de Reyes Magos' : gorro ? 'Una gamba roja con gorro de Papá Noel' : 'Una gamba roja');
+  g.innerHTML = '<g fill="none" stroke-linecap="round" stroke-linejoin="round">'
+    + (reyes ? REYES.map((q, i) => `<g transform="translate(${i * 330})">${s}${rey(q)}</g>`).join('') : s + (gorro ? GORRO : '')) + '</g>';
+}
+dibuja(new Date());
 
 const arranca = d => { if (d?.n) $('n').value = d.n; pregunta(); calcula(); };
 const hot = window.claude?.hot;
